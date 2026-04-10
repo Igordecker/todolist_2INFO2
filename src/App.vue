@@ -1,6 +1,6 @@
 <script setup>
   import { computed, ref } from 'vue'
-
+  import taskChild from './components/taskChild.vue'
   let novaTarefa = ref('')
   let filtro = ref('')
   let tarefas = ref([
@@ -33,6 +33,11 @@
     const posicao = tarefas.value.findIndex(item => item.id === id);
     tarefas.value[posicao].status = 'concluida';
   }
+
+  function deketarTarefa(id) {
+    const posicao = tarefas.value.findIndex(item => item.id === id);
+    tarefas.value.splice(posicao,1)
+  }
 </script>
 
 <template>
@@ -41,14 +46,14 @@
     <input type="text" v-model="novaTarefa">
     <button @click="adicionar">Adicionar</button>
     <ul>
-      <li
-        v-for="item in tarefasFiltradas"
-        :key="item.id"
-        @click="marcarConcluida(item.id)"
-        :class="{ concluida: item.status === 'concluida' }"
+      <taskChild v-for="tarefa in tarefasFiltradas"
+      :key="tarefa.id"
+      :desc="tarefa.desc"
+      :id="tarefa.id"
+      :status="tarefa.status"
+      @excluir="deletarTarefa"
       >
-        {{ item.desc }}
-      </li>
+      </taskChild>
     </ul>
     <input type="text" placeholder="Filtrar Tarefa" v-model="filtro">
   </div>
